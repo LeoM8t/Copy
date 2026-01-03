@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Copiando...</title>
+    <style>
+        body { background: #36393f; color: white; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    </style>
+</head>
+<body>
+    <div id="status">Copiando código...</div>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+
+        if (code) {
+            navigator.clipboard.writeText(code).then(() => {
+                document.getElementById('status').innerText = "Copiado com sucesso!";
+                // Tenta fechar a aba após 1 segundo
+                setTimeout(() => { window.close(); }, 1000);
+            }).catch(() => {
+                document.getElementById('status').innerText = "Erro ao copiar automaticamente.";
+            });
+        }
+    </script>
+</body>
+</html>
